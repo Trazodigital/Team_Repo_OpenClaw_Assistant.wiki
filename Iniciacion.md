@@ -95,3 +95,11 @@ Los requerimientos se manejan utilizando StrictDoc
 | Gestión de tareas | GitHub Issues + Projects | Instalado |
 | Documentación | Github Repository Wiki | Configurado |
 | Ingenieria de requerimientos| StrictDoc | Pendiente de Configurar |
+
+## Sesión de configuración 
+- Repositorio inicializado en la organización Trazodigital
+- Stack técnico instalado y funcionando
+- Tests corriendo correctamente con Vitest
+- .gitignore configurado
+- Wiki migrada al repositorio principal
+- Issues y tablero de Projects configurados para el siguiente sprint
