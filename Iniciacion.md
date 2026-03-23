@@ -83,15 +83,15 @@ Los requerimientos se manejan utilizando StrictDoc
 
 | Área | Herramienta | Estado |
 |------|-------------|--------|
-| Lenguaje | TypeScript | Definido |
-| Runtime | Node.js 22+ | Definido |
-| Package manager | PNPM + Workspace | Definido |
-| Bundler | Tsdown | Definido |
-| Linter | Oxlint | Definido |
-| Formatter | Oxfmt | Definido |
-| Test runner | Vitest | Definido |
-| CI/CD | GitHub Actions | Definido |
-| Control de versiones | GitHub | Definido |
-| Gestión de tareas | GitHub Issues + Projects | Definido |
-| Documentación | Github Repository Wiki | Definido |
-| Ingenieria de requerimientos| StrictDoc | Definido |
+| Lenguaje | TypeScript | Instalado |
+| Runtime | Node.js 22+ | Confirmado |
+| Package manager | PNPM + Workspace | Instalado |
+| Bundler | Tsdown | Instalado|
+| Linter | Oxlint | Instalado |
+| Formatter | Prettier | Instalado -> se cambio pq oxfmt no esta dipsponible en pnpm|
+| Test runner | Vitest | Instalado |
+| CI/CD | GitHub Actions | Falta Configurar|
+| Control de versiones | GitHub |Confirmado |
+| Gestión de tareas | GitHub Issues + Projects | Instalado |
+| Documentación | Github Repository Wiki | Configurado |
+| Ingenieria de requerimientos| StrictDoc | Pendiente de Configurar |
