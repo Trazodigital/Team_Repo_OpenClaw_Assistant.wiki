@@ -40,12 +40,13 @@
 | Ceremonies | Weekly meeting: Monday 2:00 PM, 30 minutes |
 
 ### 1.5 Quality framework for assisted coding
-- [ ] * Inspectability
-- [ ] Reusable test suit
-- [ ] Security test template
+- [ ] Inspectability
+
 Quality Framework:
 - [ ] modularity, 
-- [ ] testability, 
+- [ ] testability
+- [ ] > Reusable test suit
+- [ ] > Security test template
 - [ ] requirements-driven development, 
 - [ ] automated security scanning, 
 - [ ] reusable security test templates, and 
