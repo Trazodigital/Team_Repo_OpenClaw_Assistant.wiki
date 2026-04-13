@@ -39,6 +39,29 @@
 | Sprint duration | One-week sprints (due to 20% dedication level) |
 | Ceremonies | Weekly meeting: Monday 2:00 PM, 30 minutes |
 
+### 1.5 Quality framework for assisted coding
+- [ ] * Inspectability
+- [ ] Reusable test suit
+- [ ] Security test template
+Quality Framework:
+- [ ] modularity, 
+- [ ] testability, 
+- [ ] requirements-driven development, 
+- [ ] automated security scanning, 
+- [ ] reusable security test templates, and 
+- [ ] static analysis tools configured once and applied consistently
+- [ ] documentation and code comments: includes clear comments explaining why something is done a certain way, not just what it does
+- [ ] Version control discipline 
+- [ ] Code review with four eyes principle 
+- [ ] Performance testing : measure response times, query counts, memory usage 
+- [ ] Logging . Add logging requirements to the code generation prompt
+- [ ] Observability : set alerts for unusual patterns, failed authentication attempts, unexpected errors
+- [ ] Think through requirements more thoroughly so that AI generates the correct code
+- [ ] Testing along environments and configuration. Ask this to AI specifically 
+- [ ] Write tests first and then generate code
+
+
+
 ### 1.5 Tooling Decisions
 
 **Quick Reference:**
