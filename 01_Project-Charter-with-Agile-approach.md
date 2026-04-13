@@ -61,6 +61,35 @@ Quality Framework:
 - [ ] Testing along environments and configuration. Ask this to AI specifically 
 - [ ] Write tests first and then generate code
 
+# Quality Framework — V-Model Mapping
+
+## Requirements & Specification
+- **Requirements-driven development** — think through requirements thoroughly so the AI generates correct code
+- **Write tests first** — TDD approach: define expected behavior before generating implementation
+
+## Design & Architecture
+- **Modularity** — design for separation of concerns from the start
+- **Testability** — structure code so it can be tested in isolation
+- **Security test templates** — design the security test surface before touching code; reusable across features
+
+## Implementation
+- **Static analysis tools** — configured once, applied consistently across the codebase
+- **Documentation & code comments** — explain *why* something is done, not just *what* it does
+- **Version control discipline** — clean commits, meaningful messages, branching strategy
+- **Logging** — add logging requirements directly to the code generation prompt
+- **Environment & configuration testing** — ask the AI explicitly to generate env-aware, config-aware code
+
+## Integration & Unit Testing
+- **Reusable test suite** — tests that can be run consistently across changes
+- **Automated security scanning** — runs as part of the integration pipeline
+- **Four-eyes / code review principle** — human verification gate before merging
+
+## System & Acceptance Testing
+- **Performance testing** — measure response times, query counts, and memory usage at the system level
+
+## Operation
+- **Observability** — set alerts for unusual patterns, failed authentication attempts, and unexpected errors; runtime feedback loop into the next iteration
+
 
 
 ### 1.5 Tooling Decisions
