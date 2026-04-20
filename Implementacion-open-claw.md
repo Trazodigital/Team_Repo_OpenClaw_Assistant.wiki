@@ -1,24 +1,24 @@
 <html>
 <body>
-<!--StartFragment--><h1 class="text-text-100 mt-3 -mb-1 text-[1.375rem] font-bold">Wiki Plug &amp; Play — OpenClaw como Caja Negra</h1>
-<blockquote class="ml-2 border-l-4 border-border-300/10 pl-4 text-text-300">
-<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>Última actualización:</strong> 20 de abril de 2026
+<!--StartFragment--><html><head></head><body><h1>Wiki Plug &amp; Play — OpenClaw como Caja Negra</h1>
+<blockquote>
+<p><strong>Última actualización:</strong> 20 de abril de 2026
 <strong>Reemplaza:</strong> la versión anterior que proponía importar OpenClaw como módulo.
 <strong>Corrección clave:</strong> OpenClaw no es una librería que se importa — es un gateway HTTP que ya corre como servicio. El wrapper es aún más simple de lo que pensábamos.</p>
 </blockquote>
-<hr class="border-border-200 border-t-0.5 my-3 mx-1.5">
-<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">Tabla de Contenido</h2>
-<ol class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal flex flex-col gap-1 pl-8 mb-3">
-<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#1-el-cambio-de-estrategia">El Cambio de Estrategia (Plug &amp; Play)</a></li>
-<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#2-la-arquitectura-real">La Arquitectura Real</a></li>
-<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#3-el-enchufe-en-la-api">El Enchufe en la API</a></li>
-<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#4-ejemplo-pr%C3%A1ctico-de-uso">Ejemplo Práctico de Uso</a></li>
+<hr>
+<h2>Tabla de Contenido</h2>
+<ol>
+<li><a href="https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#1-el-cambio-de-estrategia">El Cambio de Estrategia (Plug &amp; Play)</a></li>
+<li><a href="https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#2-la-arquitectura-real">La Arquitectura Real</a></li>
+<li><a href="https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#3-el-enchufe-en-la-api">El Enchufe en la API</a></li>
+<li><a href="https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#4-ejemplo-pr%C3%A1ctico-de-uso">Ejemplo Práctico de Uso</a></li>
 </ol>
-<hr class="border-border-200 border-t-0.5 my-3 mx-1.5">
-<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">1. El Cambio de Estrategia</h2>
-<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]">Antes portábamos el motor interno de OpenClaw pieza por pieza a <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">apps/api/src/agent/</code>. Reescribíamos <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">OpenClawEngine.ts</code>, copiábamos prompts, redefiníamos interfaces.</p>
-<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>El problema:</strong></p>
-<div class="overflow-x-auto w-full px-2 mb-6">
+<hr>
+<h2>1. El Cambio de Estrategia</h2>
+<p>Antes portábamos el motor interno de OpenClaw pieza por pieza a <code>apps/api/src/agent/</code>. Reescribíamos <code>OpenClawEngine.ts</code>, copiábamos prompts, redefiníamos interfaces.</p>
+<p><strong>El problema:</strong></p>
+
 Riesgo del enfoque anterior | Consecuencia real
 -- | --
 Reescribes lógica que ya funciona | Introduces bugs nuevos en código que estaba estable
@@ -26,31 +26,41 @@ El motor interno de OpenClaw tiene decisiones de diseño no documentadas | Cada 
 Si OpenClaw se actualiza upstream, tu copia diverge | Doble mantenimiento permanente
 Tiempo de entrega se multiplica | En vez de semanas, toma meses
 
-</div><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
-</html>Wiki Plug & Play — OpenClaw como Caja Negra
+</html># Wiki Plug & Play — OpenClaw como Caja Negra
 
-Última actualización: 20 de abril de 2026
-Reemplaza: la versión anterior que proponía importar OpenClaw como módulo.
-Corrección clave: OpenClaw no es una librería que se importa — es un gateway HTTP que ya corre como servicio. El wrapper es aún más simple de lo que pensábamos.
+> **Última actualización:** 20 de abril de 2026
+> **Reemplaza:** la versión anterior que proponía importar OpenClaw como módulo.
+> **Corrección clave:** OpenClaw no es una librería que se importa — es un gateway HTTP que ya corre como servicio. El wrapper es aún más simple de lo que pensábamos.
 
+---
 
-Tabla de Contenido
+## Tabla de Contenido
 
-[El Cambio de Estrategia (Plug & Play)](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#1-el-cambio-de-estrategia)
-[La Arquitectura Real](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#2-la-arquitectura-real)
-[El Enchufe en la API](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#3-el-enchufe-en-la-api)
-[Ejemplo Práctico de Uso](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#4-ejemplo-pr%C3%A1ctico-de-uso)
+1. [[El Cambio de Estrategia (Plug & Play)](https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#1-el-cambio-de-estrategia)](#1-el-cambio-de-estrategia)
+2. [[La Arquitectura Real](https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#2-la-arquitectura-real)](#2-la-arquitectura-real)
+3. [[El Enchufe en la API](https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#3-el-enchufe-en-la-api)](#3-el-enchufe-en-la-api)
+4. [[Ejemplo Práctico de Uso](https://claude.ai/chat/c513e93d-b6fc-4b75-acf4-ab0ed9abedd1#4-ejemplo-pr%C3%A1ctico-de-uso)](#4-ejemplo-práctico-de-uso)
 
+---
 
-1. El Cambio de Estrategia
-Antes portábamos el motor interno de OpenClaw pieza por pieza a apps/api/src/agent/. Reescribíamos OpenClawEngine.ts, copiábamos prompts, redefiníamos interfaces.
-El problema:
-Riesgo del enfoque anteriorConsecuencia realReescribes lógica que ya funcionaIntroduces bugs nuevos en código que estaba estableEl motor interno de OpenClaw tiene decisiones de diseño no documentadasCada "¿por qué hace esto?" te frena díasSi OpenClaw se actualiza upstream, tu copia divergeDoble mantenimiento permanenteTiempo de entrega se multiplicaEn vez de semanas, toma meses
-El nuevo enfoque — Plug & Play:
+## 1. El Cambio de Estrategia
 
-"Dale un escritorio al chef, una cocina, y dile: 'necesito un platillo de triage médico para la mesa 5'. Él ya sabe cómo hacerlo. Tú solo le pasas la orden."
+Antes portábamos el motor interno de OpenClaw pieza por pieza a `apps/api/src/agent/`. Reescribíamos `OpenClawEngine.ts`, copiábamos prompts, redefiníamos interfaces.
 
+**El problema:**
+
+| Riesgo del enfoque anterior | Consecuencia real |
+|---|---|
+| Reescribes lógica que ya funciona | Introduces bugs nuevos en código que estaba estable |
+| El motor interno de OpenClaw tiene decisiones de diseño no documentadas | Cada "¿por qué hace esto?" te frena días |
+| Si OpenClaw se actualiza upstream, tu copia diverge | Doble mantenimiento permanente |
+| Tiempo de entrega se multiplica | En vez de semanas, toma meses |
+
+**El nuevo enfoque — Plug & Play:**
+
+```
 ANTES (Cirugía):                    AHORA (Plug & Play):
 
 Abrir OpenClaw ──►                  OpenClaw es una caja sellada.
@@ -58,20 +68,29 @@ Copiar lógica   ──►                 Le mandas un HTTP request.
 Reescribir      ──►                 Te devuelve un JSON.
 Testear todo    ──►                 Fin.
 Rezar           ──►
-¿Por qué es mejor?
+```
 
-Velocidad. No reescribes nada. Le pegas al gateway con fetch(). Funciona hoy.
-Estabilidad. El motor interno lleva meses funcionando. No lo tocas, no lo rompes.
-Actualizaciones. npm update -g openclaw@latest y listo — tu código wrapper no cambia.
-Responsabilidad clara. Si algo falla dentro de OpenClaw, es problema de OpenClaw. Si falla fuera, es tu código. No hay zona gris.
-Onboarding. Un dev nuevo no necesita entender las entrañas de OpenClaw. Solo necesita saber: "le mando un prompt por HTTP, me devuelve JSON".
+### ¿Por qué es mejor?
 
-¿Qué pasa con lo que ya teníamos en apps/api/src/agent/?
-El OpenClawEngine.ts y local-test.ts que escribimos antes se deprecan. Eran la implementación "cirugía". Ahora apps/api será un wrapper delgado que le hace HTTP requests al gateway de OpenClaw.
+1. **Velocidad.** No reescribes nada. Le pegas al gateway con `fetch()`. Funciona hoy.
+2. **Estabilidad.** El motor interno lleva meses funcionando. No lo tocas, no lo rompes.
+3. **Actualizaciones.** `npm update -g openclaw@latest` y listo — tu código wrapper no cambia.
+4. **Responsabilidad clara.** Si algo falla *dentro* de OpenClaw, es problema de OpenClaw. Si falla *fuera*, es tu código. No hay zona gris.
+5. **Onboarding.** Un dev nuevo no necesita entender las entrañas de OpenClaw. Solo necesita saber: "le mando un prompt por HTTP, me devuelve JSON".
 
-2. La Arquitectura Real
-Corrección importante: OpenClaw es un servicio, no una librería
-La versión anterior de este documento proponía meter el código fuente de OpenClaw en packages/openclaw-core/ e importar un createAgent(). Eso estaba mal. OpenClaw no exporta funciones — es un proceso independiente que expone una API compatible con OpenAI.
+### ¿Qué pasa con lo que ya teníamos en `apps/api/src/agent/`?
+
+El `OpenClawEngine.ts` y `local-test.ts` que escribimos antes **se deprecan**. Eran la implementación "cirugía". Ahora `apps/api` será un **wrapper delgado** que le hace HTTP requests al gateway de OpenClaw.
+
+---
+
+## 2. La Arquitectura Real
+
+### Corrección importante: OpenClaw es un servicio, no una librería
+
+La versión anterior de este documento proponía meter el código fuente de OpenClaw en `packages/openclaw-core/` e importar un `createAgent()`. **Eso estaba mal.** OpenClaw no exporta funciones — es un proceso independiente que expone una API compatible con OpenAI.
+
+```
 ❌ LO QUE ASUMÍAMOS:                  ✅ LO QUE REALMENTE ES:
 
 import { createAgent }                 OpenClaw corre como gateway HTTP
@@ -82,9 +101,15 @@ packages/openclaw-core/ con            No existe ese paquete.
   código fuente copiado                OpenClaw se instala global con npm.
 
 Meter 9000 archivos en el repo         Solo nuestro wrapper delgado vive en el repo.
-¿Por qué esto es aún más simple?
-Meter el código fuente de OpenClaw en el monorepo era repetir el error del submódulo de Gemini — copiar algo que no necesitamos tocar. OpenClaw ya está corriendo. Solo le hablamos por HTTP.
-Estructura real del monorepo
+```
+
+### ¿Por qué esto es aún más simple?
+
+Meter el código fuente de OpenClaw en el monorepo era copiar algo que no necesitamos tocar. OpenClaw ya está corriendo. Solo le hablamos por HTTP.
+
+### Estructura real del monorepo
+
+```
 Team_Repo_OpenClaw_Assistant/
 ├── apps/
 │   ├── api/                          # Nuestra API (Hono/Express/Fastify)
@@ -107,10 +132,13 @@ Team_Repo_OpenClaw_Assistant/
 └── docs/
     ├── OPENCLAW-SETUP.md             # Guía de instalación para el equipo
     └── TECHNICAL-LOG.md              # Registro técnico del proceso
+```
 
-Nota: packages/openclaw-core/ ya no existe en esta arquitectura. No lo necesitamos.
 
-Diagrama de dependencias
+
+### Diagrama de dependencias
+
+```
                          INFRAESTRUCTURA (externo al repo)
                     ┌────────────────────────────────────────┐
                     │  openclaw gateway --force               │
@@ -141,22 +169,27 @@ Diagrama de dependencias
               │  interfaces de skill.                      │
               │  Esto SÍ es nuestro y lo modificamos.      │
               └────────────────────────────────────────────┘
-¿Qué pasa cuando OpenClaw se actualiza?
-bashnpm update -g openclaw@latest
+```
+
+### ¿Qué pasa cuando OpenClaw se actualiza?
+
+```bash
+npm update -g openclaw@latest
 openclaw gateway --force    # reiniciar el gateway
+```
+
 Tu código no cambia. Tu repo no cambia. Solo el servicio externo se actualiza.
 
-3. El Enchufe en la API
-La analogía: La recepcionista que le pasa las órdenes al chef
-apps/api/src/agentService.ts es como la recepcionista del restaurante:
+---
 
-Ella no cocina.
-Ella no sabe la receta.
-Solo toma la orden del cliente, la escribe en un papelito, y se la pasa al chef.
-Cuando el chef termina, ella le lleva el plato al cliente.
+## 3. El Enchufe en la API
 
-apps/api/src/agentService.ts
-typescript/**
+
+
+### `apps/api/src/agentService.ts`
+
+```typescript
+/**
  * agentService.ts — Wrapper delgado sobre el gateway HTTP de OpenClaw.
  *
  * Este archivo es el ÚNICO punto de contacto entre nuestra API
@@ -244,7 +277,11 @@ export async function runAgentTask<T = MedicalConsultationResult>(
     };
   }
 }
-¿Qué hace cada parte?
+```
+
+### ¿Qué hace cada parte?
+
+```
 ┌─────────────────────────────────────────────────────────────┐
 │ agentService.ts                                             │
 │                                                             │
@@ -269,13 +306,22 @@ export async function runAgentTask<T = MedicalConsultationResult>(
 │  │    el error limpio        │                               │
 │  └──────────────────────────┘                               │
 └─────────────────────────────────────────────────────────────┘
-¿Por qué el wrapper genérico AgentTaskResult<T>?
-Porque desacoplamos el formato de respuesta de la API del formato de OpenClaw. Si mañana OpenClaw cambia su API, o si reemplazamos OpenClaw por otro servicio, solo tocamos agentService.ts. El resto de la API (routes, controllers, handlers) solo sabe que recibe un AgentTaskResult con success, data, y error. Nunca tocan OpenClaw directamente.
-Es el mismo principio que en un hospital: los doctores no llaman al laboratorio directamente. Llenan una orden, se la dan a la recepción del laboratorio, y reciben un sobre sellado con el resultado. Si el laboratorio cambia de proveedor de reactivos, al doctor no le importa — el sobre sigue llegando igual.
+```
 
-4. Ejemplo Práctico de Uso
-Caso 1: Script local para probar
-typescript// apps/api/src/scripts/smoke-test.ts
+### ¿Por qué el wrapper genérico `AgentTaskResult<T>`?
+
+Porque **desacoplamos el formato de respuesta de la API del formato de OpenClaw**. Si mañana OpenClaw cambia su API, o si reemplazamos OpenClaw por otro servicio, solo tocamos `agentService.ts`. El resto de la API (`routes`, `controllers`, `handlers`) solo sabe que recibe un `AgentTaskResult` con `success`, `data`, y `error`. Nunca tocan OpenClaw directamente.
+
+
+
+---
+
+## 4. Ejemplo Práctico de Uso
+
+### Caso 1: Script local para probar
+
+```typescript
+// apps/api/src/scripts/smoke-test.ts
 //
 // Prerequisito: openclaw gateway --force (corriendo en otra terminal)
 // Ejecutar: npx tsx src/scripts/smoke-test.ts
@@ -328,8 +374,12 @@ Responde SOLO con JSON válido, sin texto adicional.\n\n${messyTranscript}`,
 }
 
 main();
-Caso 2: Uso desde una ruta HTTP (Hono)
-typescript// apps/api/src/routes/consultation.ts
+```
+
+### Caso 2: Uso desde una ruta HTTP (Hono)
+
+```typescript
+// apps/api/src/routes/consultation.ts
 
 import { Hono } from "hono";
 import { runAgentTask } from "../agentService.js";
@@ -360,7 +410,11 @@ Responde SOLO con JSON válido.\n\n${transcript}`,
 });
 
 export default app;
-El flujo completo
+```
+
+### El flujo completo
+
+```
                     Tu código (en el repo)                 Infraestructura (externo)
               ┌────────────────────────────┐         ┌──────────────────────────┐
               │                            │         │                          │
@@ -380,6 +434,22 @@ El flujo completo
 
               Esto vive en el repo.                  Esto corre en la máquina.
               Lo commiteas y lo mantienes.           Lo actualizas con npm update.
+```
 
-Resumen ejecutivo para el equipo
-PreguntaRespuesta¿Tocamos el código interno de OpenClaw?No. Nunca. Ni siquiera vive en el repo.¿Dónde vive OpenClaw?Instalado globalmente (npm i -g openclaw@latest), corre como gateway HTTP.¿Existe packages/openclaw-core/?No. Se eliminó. No es necesario.¿Dónde vive el wrapper?apps/api/src/agentService.ts¿Cómo se conecta?fetch("http://127.0.0.1:18789/v1/chat/completions")¿Cómo se usa?runAgentTask("tu prompt aquí")¿Qué devuelve?AgentTaskResult<T> con success, data, error, durationMs¿Cómo actualizamos OpenClaw?npm update -g openclaw@latest + reiniciar gateway¿Y si OpenClaw cambia su API?Solo modificamos agentService.ts¿Nuestros tipos médicos propios?Siguen en packages/openclaw-context/ — eso sí es nuestro¿Prerequisito para desarrollo?
+---
+
+## Resumen ejecutivo para el equipo
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Tocamos el código interno de OpenClaw? | **No. Nunca.** Ni siquiera vive en el repo. |
+| ¿Dónde vive OpenClaw? | Instalado globalmente (`npm i -g openclaw@latest`), corre como gateway HTTP. |
+| ¿Existe `packages/openclaw-core/`? | **No.** Se eliminó. No es necesario. |
+| ¿Dónde vive el wrapper? | `apps/api/src/agentService.ts` |
+| ¿Cómo se conecta? | `fetch("http://127.0.0.1:18789/v1/chat/completions")` |
+| ¿Cómo se usa? | `runAgentTask("tu prompt aquí")` |
+| ¿Qué devuelve? | `AgentTaskResult<T>` con `success`, `data`, `error`, `durationMs` |
+| ¿Cómo actualizamos OpenClaw? | `npm update -g openclaw@latest` + reiniciar gateway |
+| ¿Y si OpenClaw cambia su API? | Solo modificamos `agentService.ts` |
+| ¿Nuestros tipos médicos propios? | Siguen en `packages/openclaw-context/` — eso sí es nuestro |
+| ¿Prerequisito para desarrollo? | `openclaw gateway --force` corriendo en otra terminal |
