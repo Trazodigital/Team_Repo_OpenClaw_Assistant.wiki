@@ -1,189 +1,178 @@
-# Wiki Plug & Play — OpenClaw como Caja Negra
+<html>
+<body>
+<!--StartFragment--><h1 class="text-text-100 mt-3 -mb-1 text-[1.375rem] font-bold">Wiki Plug &amp; Play — OpenClaw como Caja Negra</h1>
+<blockquote class="ml-2 border-l-4 border-border-300/10 pl-4 text-text-300">
+<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>Última actualización:</strong> 20 de abril de 2026
+<strong>Reemplaza:</strong> la versión anterior que proponía importar OpenClaw como módulo.
+<strong>Corrección clave:</strong> OpenClaw no es una librería que se importa — es un gateway HTTP que ya corre como servicio. El wrapper es aún más simple de lo que pensábamos.</p>
+</blockquote>
+<hr class="border-border-200 border-t-0.5 my-3 mx-1.5">
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">Tabla de Contenido</h2>
+<ol class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal flex flex-col gap-1 pl-8 mb-3">
+<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#1-el-cambio-de-estrategia">El Cambio de Estrategia (Plug &amp; Play)</a></li>
+<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#2-la-arquitectura-real">La Arquitectura Real</a></li>
+<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#3-el-enchufe-en-la-api">El Enchufe en la API</a></li>
+<li class="whitespace-normal break-words pl-2"><a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="#4-ejemplo-pr%C3%A1ctico-de-uso">Ejemplo Práctico de Uso</a></li>
+</ol>
+<hr class="border-border-200 border-t-0.5 my-3 mx-1.5">
+<h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold">1. El Cambio de Estrategia</h2>
+<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]">Antes portábamos el motor interno de OpenClaw pieza por pieza a <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">apps/api/src/agent/</code>. Reescribíamos <code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">OpenClawEngine.ts</code>, copiábamos prompts, redefiníamos interfaces.</p>
+<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>El problema:</strong></p>
+<div class="overflow-x-auto w-full px-2 mb-6">
+Riesgo del enfoque anterior | Consecuencia real
+-- | --
+Reescribes lógica que ya funciona | Introduces bugs nuevos en código que estaba estable
+El motor interno de OpenClaw tiene decisiones de diseño no documentadas | Cada "¿por qué hace esto?" te frena días
+Si OpenClaw se actualiza upstream, tu copia diverge | Doble mantenimiento permanente
+Tiempo de entrega se multiplica | En vez de semanas, toma meses
+
+</div><!--EndFragment-->
+</body>
+</html>Wiki Plug & Play — OpenClaw como Caja Negra
+
+Última actualización: 20 de abril de 2026
+Reemplaza: la versión anterior que proponía importar OpenClaw como módulo.
+Corrección clave: OpenClaw no es una librería que se importa — es un gateway HTTP que ya corre como servicio. El wrapper es aún más simple de lo que pensábamos.
 
 
-> **Este documento reemplaza la estrategia anterior** .
----
+Tabla de Contenido
 
-## Tabla de Contenido
-
-1. [El Cambio de Estrategia (Plug & Play)](#1-el-cambio-de-estrategia)
-2. [El Empaquetado (El Escritorio del Empleado)](#2-el-empaquetado)
-3. [El Enchufe en la API](#3-el-enchufe-en-la-api)
-4. [Ejemplo Práctico de Uso](#4-ejemplo-práctico-de-uso)
-
----
-
-## 1. El Cambio de Estrategia
+[El Cambio de Estrategia (Plug & Play)](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#1-el-cambio-de-estrategia)
+[La Arquitectura Real](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#2-la-arquitectura-real)
+[El Enchufe en la API](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#3-el-enchufe-en-la-api)
+[Ejemplo Práctico de Uso](https://github.com/Trazodigital/Team_Repo_OpenClaw_Assistant/wiki/Implementacion-open-claw/_edit#4-ejemplo-pr%C3%A1ctico-de-uso)
 
 
-Eso es lo que hacíamos antes — portar el motor interno de OpenClaw pieza por pieza a `apps/api/src/agent/`. Reescribíamos `OpenClawEngine.ts`, copiábamos prompts, redefiníamos interfaces.
+1. El Cambio de Estrategia
+Antes portábamos el motor interno de OpenClaw pieza por pieza a apps/api/src/agent/. Reescribíamos OpenClawEngine.ts, copiábamos prompts, redefiníamos interfaces.
+El problema:
+Riesgo del enfoque anteriorConsecuencia realReescribes lógica que ya funcionaIntroduces bugs nuevos en código que estaba estableEl motor interno de OpenClaw tiene decisiones de diseño no documentadasCada "¿por qué hace esto?" te frena díasSi OpenClaw se actualiza upstream, tu copia divergeDoble mantenimiento permanenteTiempo de entrega se multiplicaEn vez de semanas, toma meses
+El nuevo enfoque — Plug & Play:
 
-**El problema:**
+"Dale un escritorio al chef, una cocina, y dile: 'necesito un platillo de triage médico para la mesa 5'. Él ya sabe cómo hacerlo. Tú solo le pasas la orden."
 
-| Riesgo del enfoque anterior | Consecuencia real |
-|---|---|
-| Reescribes lógica que ya funciona | Introduces bugs nuevos en código que estaba estable |
-| El motor interno de OpenClaw tiene decisiones de diseño no documentadas | Cada "¿por qué hace esto?" te frena días |
-| Si OpenClaw se actualiza upstream, tu copia diverge | Doble mantenimiento permanente |
-| Tiempo de entrega se multiplica | En vez de semanas, toma meses |
-
-**El nuevo enfoque — Plug & Play:**
-
-> "Dale un escritorio al chef, una cocina, y dile: 'necesito un platillo de triage médico para la mesa 5'. Él ya sabe cómo hacerlo. Tú solo le pasas la orden."
-
-```
 ANTES (Cirugía):                    AHORA (Plug & Play):
-                                    
+
 Abrir OpenClaw ──►                  OpenClaw es una caja sellada.
-Copiar lógica   ──►                 Le mandas un comando.
-Reescribir      ──►                 Te devuelve un resultado.
+Copiar lógica   ──►                 Le mandas un HTTP request.
+Reescribir      ──►                 Te devuelve un JSON.
 Testear todo    ──►                 Fin.
-Rezar           ──►                 
-```
+Rezar           ──►
+¿Por qué es mejor?
 
-### ¿Por qué es mejor?
+Velocidad. No reescribes nada. Le pegas al gateway con fetch(). Funciona hoy.
+Estabilidad. El motor interno lleva meses funcionando. No lo tocas, no lo rompes.
+Actualizaciones. npm update -g openclaw@latest y listo — tu código wrapper no cambia.
+Responsabilidad clara. Si algo falla dentro de OpenClaw, es problema de OpenClaw. Si falla fuera, es tu código. No hay zona gris.
+Onboarding. Un dev nuevo no necesita entender las entrañas de OpenClaw. Solo necesita saber: "le mando un prompt por HTTP, me devuelve JSON".
 
-1. **Velocidad.** No reescribes nada. Importas y usas. Funciona hoy, no en tres meses.
-2. **Estabilidad.** El motor interno lleva meses o años funcionando. No lo tocas, no lo rompes.
-3. **Actualizaciones.** Si OpenClaw se actualiza, jalas la nueva versión y listo — tu código wrapper no cambia.
-4. **Responsabilidad clara.** Si algo falla *dentro* de OpenClaw, es problema de OpenClaw. Si falla *fuera*, es tu código. No hay zona gris.
-5. **Onboarding.** Un dev nuevo no necesita entender las entrañas de OpenClaw. Solo necesita saber: "le mando un prompt, me devuelve datos".
+¿Qué pasa con lo que ya teníamos en apps/api/src/agent/?
+El OpenClawEngine.ts y local-test.ts que escribimos antes se deprecan. Eran la implementación "cirugía". Ahora apps/api será un wrapper delgado que le hace HTTP requests al gateway de OpenClaw.
 
-### ¿Qué pasa con lo que ya teníamos en `apps/api/src/agent/`?
+2. La Arquitectura Real
+Corrección importante: OpenClaw es un servicio, no una librería
+La versión anterior de este documento proponía meter el código fuente de OpenClaw en packages/openclaw-core/ e importar un createAgent(). Eso estaba mal. OpenClaw no exporta funciones — es un proceso independiente que expone una API compatible con OpenAI.
+❌ LO QUE ASUMÍAMOS:                  ✅ LO QUE REALMENTE ES:
 
-El `OpenClawEngine.ts` y `local-test.ts` que escribimos antes **se deprecan**. Eran la implementación "cirugía" — una reescritura manual del motor. Ahora `apps/api` será un **wrapper delgado** que importa OpenClaw como dependencia y le delega el trabajo pesado.
+import { createAgent }                 OpenClaw corre como gateway HTTP
+  from "@team/openclaw-core"           en http://127.0.0.1:18789
+                                       con API compatible OpenAI (/v1/chat/completions)
 
----
+packages/openclaw-core/ con            No existe ese paquete.
+  código fuente copiado                OpenClaw se instala global con npm.
 
-## 2. El Empaquetado (El Escritorio del Empleado)
+Meter 9000 archivos en el repo         Solo nuestro wrapper delgado vive en el repo.
+¿Por qué esto es aún más simple?
+Meter el código fuente de OpenClaw en el monorepo era repetir el error del submódulo de Gemini — copiar algo que no necesitamos tocar. OpenClaw ya está corriendo. Solo le hablamos por HTTP.
+Estructura real del monorepo
+Team_Repo_OpenClaw_Assistant/
+├── apps/
+│   ├── api/                          # Nuestra API (Hono/Express/Fastify)
+│   │   ├── src/
+│   │   │   ├── agentService.ts       # ← Wrapper delgado: fetch() al gateway
+│   │   │   ├── routes/
+│   │   │   │   └── consultation.ts   # ← Rutas HTTP que usan agentService
+│   │   │   └── scripts/
+│   │   │       └── smoke-test.ts     # ← Script de prueba local
+│   │   └── package.json
+│   └── web/
+├── packages/
+│   ├── openclaw-context/             # Nuestros tipos médicos, prompts, interfaces
+│   │   ├── src/
+│   │   │   └── types.ts              # MedicalConsultationResult, etc.
+│   │   └── skills/
+│   │       └── hello-world/
+│   │           └── SKILL.md
+│   └── config/
+└── docs/
+    ├── OPENCLAW-SETUP.md             # Guía de instalación para el equipo
+    └── TECHNICAL-LOG.md              # Registro técnico del proceso
 
-### La analogía: Darle escritorio al empleado nuevo
+Nota: packages/openclaw-core/ ya no existe en esta arquitectura. No lo necesitamos.
 
-Cuando contratas a alguien, no redesañas las oficinas. Le das:
-- Un escritorio (directorio en el monorepo)
-- Una placa con su nombre (package.json)
-- Acceso al edificio (pnpm-workspace.yaml)
+Diagrama de dependencias
+                         INFRAESTRUCTURA (externo al repo)
+                    ┌────────────────────────────────────────┐
+                    │  openclaw gateway --force               │
+                    │  http://127.0.0.1:18789                 │
+                    │                                         │
+                    │  Instalado con: npm i -g openclaw@latest│
+                    │  Modelo: OpenRouter → Gemini 2.5 Flash  │
+                    │  Skills: via TOOLS.md (workaround)      │
+                    └──────────────▲──────────────────────────┘
+                                   │ HTTP (fetch)
+                                   │
+              ┌────────────────────┴───────────────────────┐
+              │  apps/api  (@team/api)                     │
+              │                                            │
+              │  agentService.ts → fetch() al gateway      │
+              │  routes/ → endpoints HTTP públicos         │
+              │                                            │
+              │  Depende de:                               │
+              │    @team/openclaw-context (tipos, prompts)  │
+              └────────────────────┬───────────────────────┘
+                                   │ workspace:*
+                                   ▼
+              ┌────────────────────────────────────────────┐
+              │  packages/openclaw-context                  │
+              │  (@team/openclaw-context)                   │
+              │                                            │
+              │  Nuestros tipos médicos, prompts,          │
+              │  interfaces de skill.                      │
+              │  Esto SÍ es nuestro y lo modificamos.      │
+              └────────────────────────────────────────────┘
+¿Qué pasa cuando OpenClaw se actualiza?
+bashnpm update -g openclaw@latest
+openclaw gateway --force    # reiniciar el gateway
+Tu código no cambia. Tu repo no cambia. Solo el servicio externo se actualiza.
 
-Eso es exactamente lo que hacemos con el código legacy de OpenClaw.
+3. El Enchufe en la API
+La analogía: La recepcionista que le pasa las órdenes al chef
+apps/api/src/agentService.ts es como la recepcionista del restaurante:
 
-### Paso 1 — Colocar el código en el monorepo
+Ella no cocina.
+Ella no sabe la receta.
+Solo toma la orden del cliente, la escribe en un papelito, y se la pasa al chef.
+Cuando el chef termina, ella le lleva el plato al cliente.
 
-```
-packages/
-├── openclaw-context/        # Lo que YA tenemos (tipos, prompts)
-├── openclaw-core/           # ← NUEVO: el código legacy completo
-│   ├── package.json         # ← Lo único que nosotros creamos
-│   └── ... (todo el código de 01_OpenClawBaseline tal cual)
-└── config/
-```
-
-Lo crítico: **no modificas ningún archivo dentro de `openclaw-core/` excepto `package.json`**. El código entra tal como está. Si OpenClaw internamente usa CommonJS, ESM, Python llamado desde Node, lo que sea — no nos importa. Eso es problema del chef, no nuestro.
-
-### Paso 2 — Crear el `package.json` mínimo
-
-```jsonc
-// packages/openclaw-core/package.json
-{
-  "name": "@team/openclaw-core",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "main": "./src/index.ts",        // Apunta al entry point real del baseline
-  "types": "./src/index.ts",
-  "exports": {
-    ".": {
-      "import": "./src/index.ts",
-      "types": "./src/index.ts"
-    }
-  }
-}
-```
-
-> **Nota para el equipo:** El campo `"main"` debe apuntar al archivo que OpenClaw exporta como su interfaz pública. Si el baseline usa un `index.js`, un `main.py` con un wrapper Node, o un `cli.ts` — ajusta aquí. El punto es que **este package.json es el adaptador**, no el código interno.
-
-### Paso 3 — Registrar en el workspace
-
-El `pnpm-workspace.yaml` de la raíz ya incluye `packages/*`:
-
-```yaml
-packages:
-  - "apps/*"
-  - "packages/*"     # ← openclaw-core ya queda incluido automáticamente
-```
-
-No hay que tocar nada. PNPM lo descubre solo.
-
-### Paso 4 — Declarar la dependencia en `apps/api`
-
-```jsonc
-// apps/api/package.json
-{
-  "name": "@team/api",
-  "dependencies": {
-    "@team/openclaw-core": "workspace:*",     // ← El chef
-    "@team/openclaw-context": "workspace:*"   // ← El libro de recetas (tipos, prompts)
-  }
-}
-```
-
-Después corres `pnpm install` desde la raíz y listo — PNPM crea los symlinks internos. `apps/api` ahora puede hacer `import { ... } from "@team/openclaw-core"`.
-
-### Diagrama de dependencias
-
-```
-apps/api  (@team/api)
-  │
-  ├──depends──► packages/openclaw-core  (@team/openclaw-core)
-  │               │
-  │               └── Código legacy de OpenClaw, intocable
-  │                   Solo exponemos su interfaz pública
-  │
-  └──depends──► packages/openclaw-context  (@team/openclaw-context)
-                  │
-                  └── Nuestros tipos médicos, prompts, interfaces de skill
-                      Esto SÍ es nuestro y lo modificamos libremente
-```
-
-### ¿Qué pasa si OpenClaw tiene sus propias dependencias?
-
-Si el baseline tiene su propio `package.json` con dependencias (axios, langchain, etc.), PNPM las instala automáticamente dentro del workspace. No necesitas hacer nada especial. Esa es la magia del monorepo — cada paquete maneja sus propias dependencias sin contaminar a los demás.
-
----
-
-## 3. El Enchufe en la API
-
-### La analogía: La recepcionista que le pasa las órdenes al chef
-
-`apps/api/src/agentService.ts` es como la **recepcionista** del restaurante:
-
-- Ella no cocina.
-- Ella no sabe la receta.
-- Solo toma la orden del cliente, la escribe en un papelito, y se la pasa al chef.
-- Cuando el chef termina, ella le lleva el plato al cliente.
-
-### `apps/api/src/agentService.ts`
-
-```typescript
-/**
- * agentService.ts — Wrapper delgado sobre OpenClaw.
+apps/api/src/agentService.ts
+typescript/**
+ * agentService.ts — Wrapper delgado sobre el gateway HTTP de OpenClaw.
  *
  * Este archivo es el ÚNICO punto de contacto entre nuestra API
- * y el motor legacy. Si mañana reemplazamos OpenClaw por otro motor,
+ * y OpenClaw. Si mañana reemplazamos OpenClaw por otro servicio,
  * solo se modifica este archivo.
+ *
+ * OpenClaw expone una API compatible con OpenAI en:
+ *   http://127.0.0.1:18789/v1/chat/completions
  */
 
-import { createAgent } from "@team/openclaw-core";
 import type { MedicalConsultationResult } from "@team/openclaw-context";
 
-// ── Inicialización ────────────────────────────────────
-//
-// createAgent() es la función pública que OpenClaw expone.
-// Le pasamos solo configuración de alto nivel. No tocamos nada interno.
-//
-const agent = createAgent({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-  model: process.env.OPENCLAW_MODEL ?? "claude-sonnet-4-20250514",
-});
+// ── Configuración ─────────────────────────────────────
+const OPENCLAW_URL = process.env.OPENCLAW_URL ?? "http://127.0.0.1:18789";
+const OPENCLAW_MODEL = process.env.OPENCLAW_MODEL ?? "google/gemini-2.5-flash";
+const OPENCLAW_TOKEN = process.env.OPENCLAW_TOKEN ?? "";
 
 // ── Interfaz pública de nuestro servicio ──────────────
 
@@ -195,7 +184,7 @@ export interface AgentTaskResult<T = unknown> {
 }
 
 /**
- * Ejecuta una tarea de alto nivel contra el agente OpenClaw.
+ * Ejecuta una tarea de alto nivel contra el gateway de OpenClaw.
  *
  * Ejemplos de prompts:
  *   - "Extrae los síntomas de esta consulta médica: ..."
@@ -211,11 +200,38 @@ export async function runAgentTask<T = MedicalConsultationResult>(
   const start = performance.now();
 
   try {
-    const result = await agent.run(prompt);
+    const res = await fetch(`${OPENCLAW_URL}/v1/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(OPENCLAW_TOKEN && { Authorization: `Bearer ${OPENCLAW_TOKEN}` }),
+      },
+      body: JSON.stringify({
+        model: OPENCLAW_MODEL,
+        messages: [{ role: "user", content: prompt }],
+        response_format: { type: "json_object" },
+      }),
+    });
+
+    if (!res.ok) {
+      const errBody = await res.text();
+      throw new Error(`Gateway responded ${res.status}: ${errBody}`);
+    }
+
+    const json = await res.json();
+    const content = json.choices?.[0]?.message?.content;
+
+    // Intentar parsear como JSON si el modelo devolvió JSON
+    let parsed: T;
+    try {
+      parsed = JSON.parse(content) as T;
+    } catch {
+      parsed = content as T;
+    }
 
     return {
       success: true,
-      data: result as T,
+      data: parsed,
       error: null,
       durationMs: Math.round(performance.now() - start),
     };
@@ -228,51 +244,40 @@ export async function runAgentTask<T = MedicalConsultationResult>(
     };
   }
 }
-```
-
-### ¿Qué hace cada parte?
-
-```
-┌─────────────────────────────────────────────────────────┐
-│ agentService.ts                                         │
-│                                                         │
-│  ┌──────────────────────┐                               │
-│  │ createAgent(config)  │ ← Se ejecuta UNA vez al       │
-│  │                      │   iniciar el servidor.         │
-│  │ Devuelve un "agent"  │   Es como encender la cocina   │
-│  │ listo para trabajar  │   del chef por la mañana.      │
-│  └──────────┬───────────┘                               │
-│             │                                           │
-│             ▼                                           │
-│  ┌──────────────────────┐                               │
-│  │ runAgentTask(prompt)  │ ← Se ejecuta POR CADA pedido. │
-│  │                       │   Es como cada orden nueva     │
-│  │ 1. Mide el reloj      │   que llega al restaurante.   │
-│  │ 2. Manda el prompt    │                               │
-│  │ 3. Espera respuesta   │                               │
-│  │ 4. Envuelve en        │                               │
-│  │    AgentTaskResult    │                               │
-│  │ 5. Si truena, atrapa  │                               │
-│  │    el error limpio    │                               │
-│  └──────────────────────┘                               │
-└─────────────────────────────────────────────────────────┘
-```
-
-### ¿Por qué el wrapper genérico `AgentTaskResult<T>`?
-
-Porque **desacoplamos el formato de respuesta de la API del formato interno de OpenClaw**. Si mañana OpenClaw cambia su interfaz de respuesta, solo tocamos `agentService.ts`. El resto de la API (`routes`, `controllers`, `handlers`) solo sabe que recibe un `AgentTaskResult` con `success`, `data`, y `error`. Nunca tocan OpenClaw directamente.
-
+¿Qué hace cada parte?
+┌─────────────────────────────────────────────────────────────┐
+│ agentService.ts                                             │
+│                                                             │
+│  ┌──────────────────────────┐                               │
+│  │ OPENCLAW_URL              │ ← Configuración por env vars │
+│  │ OPENCLAW_MODEL            │   Se define UNA vez.          │
+│  │ OPENCLAW_TOKEN            │   No hay "instancia" ni       │
+│  │                           │   "createAgent". Solo la URL. │
+│  └───────────┬───────────────┘                               │
+│              │                                               │
+│              ▼                                               │
+│  ┌──────────────────────────┐                               │
+│  │ runAgentTask(prompt)      │ ← Se ejecuta POR CADA pedido │
+│  │                           │                               │
+│  │ 1. Mide el reloj          │   Es como cada orden nueva    │
+│  │ 2. fetch() al gateway     │   que llega al restaurante.   │
+│  │ 3. Espera respuesta HTTP  │                               │
+│  │ 4. Parsea JSON            │                               │
+│  │ 5. Envuelve en            │                               │
+│  │    AgentTaskResult        │                               │
+│  │ 6. Si truena, atrapa     │                               │
+│  │    el error limpio        │                               │
+│  └──────────────────────────┘                               │
+└─────────────────────────────────────────────────────────────┘
+¿Por qué el wrapper genérico AgentTaskResult<T>?
+Porque desacoplamos el formato de respuesta de la API del formato de OpenClaw. Si mañana OpenClaw cambia su API, o si reemplazamos OpenClaw por otro servicio, solo tocamos agentService.ts. El resto de la API (routes, controllers, handlers) solo sabe que recibe un AgentTaskResult con success, data, y error. Nunca tocan OpenClaw directamente.
 Es el mismo principio que en un hospital: los doctores no llaman al laboratorio directamente. Llenan una orden, se la dan a la recepción del laboratorio, y reciben un sobre sellado con el resultado. Si el laboratorio cambia de proveedor de reactivos, al doctor no le importa — el sobre sigue llegando igual.
 
----
-
-## 4. Ejemplo Práctico de Uso
-
-### Caso 1: Script local para probar (como el `local-test.ts` que teníamos)
-
-```typescript
-// apps/api/src/scripts/smoke-test.ts
+4. Ejemplo Práctico de Uso
+Caso 1: Script local para probar
+typescript// apps/api/src/scripts/smoke-test.ts
 //
+// Prerequisito: openclaw gateway --force (corriendo en otra terminal)
 // Ejecutar: npx tsx src/scripts/smoke-test.ts
 
 import { runAgentTask } from "../agentService.js";
@@ -306,8 +311,11 @@ Doctor: Correcto. Lo veo en una semana con los resultados.
 `;
 
 async function main() {
+  console.log("Conectando al gateway de OpenClaw...\n");
+
   const result = await runAgentTask(
-    `Extrae los datos clínicos estructurados de esta consulta médica:\n\n${messyTranscript}`,
+    `Extrae los datos clínicos estructurados de esta consulta médica.
+Responde SOLO con JSON válido, sin texto adicional.\n\n${messyTranscript}`,
   );
 
   if (result.success) {
@@ -320,74 +328,8 @@ async function main() {
 }
 
 main();
-```
-
-### Salida esperada
-
-```json
-{
-  "patient": {
-    "fullName": "Roberto Mendoza",
-    "age": 48,
-    "sex": "male",
-    "knownAllergies": ["aspirina"]
-  },
-  "chiefComplaint": "Dolor torácico izquierdo intermitente de 5 días con disnea nocturna",
-  "symptoms": [
-    {
-      "description": "Dolor en pecho del lado izquierdo, intermitente, con episodio severo nocturno",
-      "bodyArea": "tórax izquierdo",
-      "durationReported": "5 días",
-      "severitySelfRated": "severe"
-    },
-    {
-      "description": "Falta de aire acompañando el dolor torácico",
-      "bodyArea": "sistema respiratorio",
-      "durationReported": null,
-      "severitySelfRated": "moderate"
-    }
-  ],
-  "diagnoses": [
-    {
-      "condition": "Angina inestable (por descartar)",
-      "icdCode": "I20.0",
-      "confidence": "medium"
-    }
-  ],
-  "prescriptions": [
-    {
-      "medication": "Nitroglicerina sublingual",
-      "dosage": "0.4 mg",
-      "frequency": "En caso de dolor agudo",
-      "durationDays": null
-    }
-  ],
-  "followUp": [
-    {
-      "action": "Electrocardiograma inmediato",
-      "timeframe": "hoy"
-    },
-    {
-      "action": "Troponina sérica",
-      "timeframe": "hoy"
-    },
-    {
-      "action": "Prueba de esfuerzo si resultados normales",
-      "timeframe": null
-    },
-    {
-      "action": "Consulta de seguimiento con resultados",
-      "timeframe": "1 semana"
-    }
-  ],
-  "rawNotesForDoctor": "Paciente fumador activo (1 cajetilla/día x 15 años). Antecedente paterno de IAM a los 52 años. Toma losartán 50mg para hipertensión. Alergia a aspirina limita opciones antiagregantes. Se indicó acudir a urgencias si recurre dolor severo."
-}
-```
-
-### Caso 2: Uso desde una ruta HTTP (Express / Hono / Fastify)
-
-```typescript
-// apps/api/src/routes/consultation.ts
+Caso 2: Uso desde una ruta HTTP (Hono)
+typescript// apps/api/src/routes/consultation.ts
 
 import { Hono } from "hono";
 import { runAgentTask } from "../agentService.js";
@@ -403,7 +345,8 @@ app.post("/api/consultation/extract", async (c) => {
   }
 
   const result = await runAgentTask<MedicalConsultationResult>(
-    `Extrae los datos clínicos estructurados de esta consulta médica:\n\n${transcript}`,
+    `Extrae los datos clínicos estructurados de esta consulta médica.
+Responde SOLO con JSON válido.\n\n${transcript}`,
   );
 
   if (!result.success) {
@@ -417,63 +360,26 @@ app.post("/api/consultation/extract", async (c) => {
 });
 
 export default app;
-```
+El flujo completo
+                    Tu código (en el repo)                 Infraestructura (externo)
+              ┌────────────────────────────┐         ┌──────────────────────────┐
+              │                            │         │                          │
+  HTTP POST ──►  routes/consultation.ts    │         │  OpenClaw Gateway        │
+  con          │       │                   │         │  http://127.0.0.1:18789  │
+  transcript   │       ▼                   │         │                          │
+              │  agentService.ts           │ fetch() │  ┌────────────────────┐  │
+              │  runAgentTask(prompt)  ─────┼────────►  │ OpenRouter API     │  │
+              │       │                    │         │  │ → Gemini 2.5 Flash │  │
+              │       ▼                    │  JSON   │  │ → Skills (TOOLS.md)│  │
+              │  AgentTaskResult<T>    ◄────┼────────│  │ → Parseo           │  │
+              │  { success, data }         │         │  └────────────────────┘  │
+              │       │                    │         │                          │
+  HTTP 200 ◄──  JSON response             │         │  npm i -g openclaw@latest│
+              │                            │         │  openclaw gateway --force│
+              └────────────────────────────┘         └──────────────────────────┘
 
-```
-POST /api/consultation/extract
-Content-Type: application/json
+              Esto vive en el repo.                  Esto corre en la máquina.
+              Lo commiteas y lo mantienes.           Lo actualizas con npm update.
 
-{
-  "transcript": "Doctor: ¿Qué lo trae?  Paciente: Me duele la rodilla..."
-}
-```
-
-```
-HTTP/1.1 200 OK
-
-{
-  "data": { "patient": { ... }, "symptoms": [ ... ], ... },
-  "meta": { "processingTimeMs": 2341 }
-}
-```
-
-### El flujo completo en un diagrama
-
-```
-                    Tu código                              La caja negra
-              ┌────────────────────┐                 ┌────────────────────┐
-              │                    │                 │                    │
-  HTTP POST ──►  routes/           │                 │   @team/           │
-  con          │  consultation.ts  │                 │   openclaw-core    │
-  transcript   │       │           │                 │                    │
-              │       ▼           │    prompt       │   ┌────────────┐  │
-              │  agentService.ts  ──────────────────►   │ Motor LLM  │  │
-              │  runAgentTask()   │                 │   │ Prompts    │  │
-              │       │           │    JSON tipado   │   │ Skills     │  │
-              │       ▼           ◄──────────────────   │ Parseo     │  │
-              │  AgentTaskResult  │                 │   └────────────┘  │
-              │  { success, data }│                 │                    │
-              │       │           │                 │  NO TOCAR NADA    │
-  HTTP 200 ◄──  JSON response    │                 │  AQUÍ DENTRO       │
-              │                    │                 │                    │
-              └────────────────────┘                 └────────────────────┘
-              
-              Esto lo mantenemos                    Esto lo actualizamos
-              nosotros.                             jalando la nueva versión.
-```
-
----
-
-## Resumen ejecutivo para el equipo
-
-| Pregunta | Respuesta |
-|---|---|
-| ¿Tocamos el código interno de OpenClaw? | **No. Nunca.** |
-| ¿Dónde vive el código legacy? | `packages/openclaw-core/` |
-| ¿Cómo lo importamos? | `import { createAgent } from "@team/openclaw-core"` |
-| ¿Dónde vive el wrapper? | `apps/api/src/agentService.ts` |
-| ¿Cómo se usa? | `runAgentTask("tu prompt aquí")` |
-| ¿Qué devuelve? | `AgentTaskResult<T>` con `success`, `data`, `error`, `durationMs` |
-| ¿Cómo actualizamos OpenClaw? | Reemplazamos el contenido de `packages/openclaw-core/` con la nueva versión |
-| ¿Y si OpenClaw cambia su API pública? | Solo modificamos `agentService.ts` |
-| ¿Nuestros tipos médicos propios? | Siguen en `packages/openclaw-context/` — eso es nuestro |
+Resumen ejecutivo para el equipo
+PreguntaRespuesta¿Tocamos el código interno de OpenClaw?No. Nunca. Ni siquiera vive en el repo.¿Dónde vive OpenClaw?Instalado globalmente (npm i -g openclaw@latest), corre como gateway HTTP.¿Existe packages/openclaw-core/?No. Se eliminó. No es necesario.¿Dónde vive el wrapper?apps/api/src/agentService.ts¿Cómo se conecta?fetch("http://127.0.0.1:18789/v1/chat/completions")¿Cómo se usa?runAgentTask("tu prompt aquí")¿Qué devuelve?AgentTaskResult<T> con success, data, error, durationMs¿Cómo actualizamos OpenClaw?npm update -g openclaw@latest + reiniciar gateway¿Y si OpenClaw cambia su API?Solo modificamos agentService.ts¿Nuestros tipos médicos propios?Siguen en packages/openclaw-context/ — eso sí es nuestro¿Prerequisito para desarrollo?
