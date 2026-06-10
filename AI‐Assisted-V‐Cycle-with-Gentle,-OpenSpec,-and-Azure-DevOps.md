@@ -735,35 +735,3 @@ Testing frameworks
 ```
 
  
-
- 
-
---------------------------------------------------------
-
-Best regards
-
- 
-
-Alejandro Becerril
-
-Serial Risk Managment
-A ANS B2P SRM
-
- 
-
-AUMOVIO Germany GmbH
-
-Siemensstraße 12, D-93055 Regensburg
-
- 
-
-Tel:            [+49 941 790 6435](tel:+499417906435)
-
-Mobile:    [+49 170 9194 852](tel:+491709194852)
-
-E-Mail:     [Alejandro.Becerril-Bernal@aumovio.com](mailto:Alejandro.Becerril-Bernal@aumovio.com)
-
- 
-
-
-Internal
